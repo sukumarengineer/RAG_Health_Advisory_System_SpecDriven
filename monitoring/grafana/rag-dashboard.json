@@ -1,0 +1,30 @@
+{
+  "title": "RAG Platform Overview",
+  "uid": "rag-platform-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Chat Request Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "rate(rag_chat_requests_total[1m])", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 2,
+      "title": "Prompt Injection Blocks",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(rag_injection_blocked_total)" }]
+    },
+    {
+      "id": 3,
+      "title": "Semantic Cache Hit Ratio",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 0 },
+      "targets": [{ "expr": "sum(rag_cache_hits_total) / (sum(rag_cache_hits_total) + sum(rag_cache_misses_total))" }]
+    }
+  ]
+}

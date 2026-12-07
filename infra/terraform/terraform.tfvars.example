@@ -1,0 +1,5 @@
+project_name      = "rag-platform"
+environment       = "prod"
+aws_region        = "us-east-1"
+db_instance_class = "db.t4g.medium"
+redis_node_type   = "cache.t4g.micro"

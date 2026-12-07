@@ -1,0 +1,36 @@
+image:
+  repository: rag-platform
+  tag: local
+  pullPolicy: IfNotPresent
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ENDPOINT_URL: "http://host.k3d.internal:4566"
+  S3_BUCKET_NAME: rag-raw-documents
+  SQS_QUEUE_NAME: rag-ingestion-queue
+  DATABASE_URL: "postgresql+psycopg://postgres:postgres@host.k3d.internal:5433/insights_engine"
+  REDIS_URL: "redis://host.k3d.internal:6379/0"
+  LITELLM_BASE_URL: "http://host.k3d.internal:4000"
+  LITELLM_API_KEY: "sk-1234"
+  LLM_GUARD_URL: "http://host.k3d.internal:8090"
+  PHOENIX_COLLECTOR_ENDPOINT: "http://host.k3d.internal:4317"
+
+api:
+  replicaCount: 2
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+
+litellm:
+  hpa:
+    enabled: false # Managed by centralized-services locally
+
+worker:
+  keda:
+    enabled: true
+    minReplicas: 0
+    maxReplicas: 10
+    queueLength: "5"
+    awsEndpoint: "http://host.k3d.internal:4566"

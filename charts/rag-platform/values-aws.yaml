@@ -1,0 +1,39 @@
+image:
+  repository: 123456789012.dkr.ecr.us-east-1.amazonaws.com/rag-platform
+  tag: latest
+  pullPolicy: Always
+
+env:
+  AWS_REGION: us-east-1
+  AWS_ENDPOINT_URL: "" # Unset on EKS to use Pod Identity
+  S3_BUCKET_NAME: rag-raw-documents
+  SQS_QUEUE_NAME: rag-ingestion-queue
+  DATABASE_URL: "postgresql+psycopg://postgres:REPLACE_ME@rds-endpoint.amazonaws.com:5432/rag_db"
+  REDIS_URL: "redis://elasticache-endpoint.amazonaws.com:6379/0"
+  LITELLM_BASE_URL: "http://litellm-service:4000"
+  LITELLM_API_KEY: "REPLACE_ME"
+  LLM_GUARD_URL: "http://llm-guard-service:8090"
+  PHOENIX_COLLECTOR_ENDPOINT: "http://phoenix-service:4317"
+
+api:
+  replicaCount: 2
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+
+litellm:
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+
+worker:
+  keda:
+    enabled: true
+    minReplicas: 0
+    maxReplicas: 10
+    queueLength: "5"
+    awsEndpoint: ""
